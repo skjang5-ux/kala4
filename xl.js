@@ -219,7 +219,7 @@ function xlPages(n){xlInit();MEMO={};RAW={};const sh=XC.sh[n],st=XC.st,E_=s=>Str
   const left=mg.left*96+(sh.center?Math.max(0,(aw-W*s)/2):0),tot=pages.length;
   const fm=sh.footer.split(/&([LCR])/),ft={L:'',C:'',R:''};for(let k=1;k<fm.length;k+=2)ft[fm[k]]=fm[k+1];
   const fz=k=>{let t=ft[k].replace('&P',i+1).replace('&N',tot);const z=(t.match(/&(\d+)/)||[])[1]||10;return`<span style="font-size:${z}pt">${E_(t.replace(/&\d+|&"[^"]*"|&[BIUSEXYK]/g,'').trim())}</span>`};
-  return`<div class="xp${sh.land?' land':''}"><div class="xa" style="left:${left}px;top:${mg.top*96}px"><div style="zoom:${s};position:relative">${n===7&&i===0&&typeof LOGO!=='undefined'?`<img src="${LOGO}" alt="" style="position:absolute;left:4px;top:44px;height:48px;width:auto;z-index:2">`:''}<table style="width:${W}px"><colgroup>${Array.from({length:c2-c1+1},(_,k)=>cw(c1+k)?`<col style="width:${cw(c1+k)}px">`:'').join('')}</colgroup>${body}</table></div></div>
+  return`<div class="xp${sh.land?' land':''}"><div class="xa" style="left:${left}px;top:${mg.top*96}px"><div style="zoom:${s};position:relative"><table style="width:${W}px"><colgroup>${Array.from({length:c2-c1+1},(_,k)=>cw(c1+k)?`<col style="width:${cw(c1+k)}px">`:'').join('')}</colgroup>${body}</table></div></div>
   ${sh.footer?`<div class="xf" style="left:${mg.left*96}px;right:${mg.left*96}px;bottom:${mg.footer*96}px">${fz('L')}${fz('C')}${fz('R')}</div>`:''}</div>`}).join('')}
 
 /* ----- 인쇄 화면에서 바로 수정 ----- */
