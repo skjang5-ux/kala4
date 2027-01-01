@@ -82,7 +82,7 @@ function patchedFiles(){const out={...FILES},by={};
  let w=td.decode(out['xl/workbook.xml']);const cp='<calcPr calcId="191029" fullCalcOnLoad="1"/>';
  w=/<calcPr[^>]*\/>/.test(w)?w.replace(/<calcPr[^>]*\/>/,cp):w.replace('</workbook>',cp+'</workbook>');out['xl/workbook.xml']=te.encode(w);
  sigDrawings(out);return out}
-async function buildXlsx(){return zip(patchedFiles())}
+async function buildXlsx(){const out=patchedFiles();xlInit();MEMO={};for(const n in XC.sh){const P=`xl/worksheets/sheet${n}.xml`;if(!out[P])continue;out[P]=te.encode(td.decode(out[P]).replace(/<c r="([A-Z]+\d+)"([^>]*?)(?<!\/)>((?:(?!<\/c>)[\s\S])*?)<\/c>/g,(m,a,at,inner)=>{const fm=inner.match(/<f[^>]*\/>|<f[^>]*>[\s\S]*?<\/f>/);if(!fm)return m;const v=cellV(+n,a);at=at.replace(/ t="[^"]*"/,'');let y='',b='';if(typeof v==='number'&&isFinite(v))b=`<v>${v}</v>`;else if(typeof v==='boolean'){y=' t="b"';b=`<v>${+v}</v>`}else if(v!==''&&v!=null&&typeof v!=='number'){y=' t="str"';b=`<v>${esc(v)}</v>`}return `<c r="${a}"${at}${y}>${fm[0]}${b}</c>`}))}return zip(out)}
 const g=(n,a)=>{const k=KEY(n,a);return k in E?E[k]:(V[k]??'')};
 const num=x=>Number(x)||0,won=x=>num(x).toLocaleString('ko-KR');
 
